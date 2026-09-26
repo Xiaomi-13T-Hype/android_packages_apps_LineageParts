@@ -24,6 +24,8 @@ import org.lineageos.lineageparts.R;
 public class ChargingLimitPreference extends SliderPreference
         implements Slider.OnSliderTouchListener {
     private static final String TAG = ChargingLimitPreference.class.getSimpleName();
+    private static final int MIN_LIMIT = 80;
+    private static final int MAX_LIMIT = 101;
 
     private Slider mSlider;
 
@@ -46,13 +48,19 @@ public class ChargingLimitPreference extends SliderPreference
 
         mSlider = (Slider) holder.findViewById(R.id.slider);
         mSlider.addOnSliderTouchListener(this);
+        mSlider.addOnChangeListener((s, value, fromUser) -> updateValue((int) value));
         mSlider.setLabelBehavior(LabelFormatter.LABEL_FLOATING);
         mSlider.setStepSize(1);
         mSlider.setTickVisible(false);
-        mSlider.setValueFrom(70);
-        mSlider.setValueTo(100);
+        mSlider.setValueFrom(MIN_LIMIT);
+        mSlider.setValueTo(MAX_LIMIT);
 
         int currLimit = getSetting();
+        if (currLimit < MIN_LIMIT) {
+            currLimit = MIN_LIMIT;
+        } else if (currLimit > MAX_LIMIT) {
+            currLimit = MAX_LIMIT;
+        }
         mSlider.setValue(currLimit);
         updateValue(currLimit);
     }
@@ -71,9 +79,12 @@ public class ChargingLimitPreference extends SliderPreference
 
     public void setValue(final int value) {
         if (mSlider != null) {
-            mSlider.setValue(value);
+            int clampedValue = Math.max(MIN_LIMIT, Math.min(MAX_LIMIT, value));
+            mSlider.setValue(clampedValue);
+            updateValue(clampedValue);
+        } else {
+            updateValue(value);
         }
-        updateValue(value);
     }
 
     protected int getSetting() {
@@ -86,8 +97,12 @@ public class ChargingLimitPreference extends SliderPreference
 
     private void updateValue(final int value) {
         if (value > 0 && mChargingLimitValue != null) {
-            mChargingLimitValue.setText(
-                    getContext().getString(R.string.charging_control_limit_summary, value));
+            if (value >= 101) {
+                mChargingLimitValue.setText(R.string.charging_control_limit_unlimited);
+            } else {
+                mChargingLimitValue.setText(
+                        getContext().getString(R.string.charging_control_limit_summary, value));
+            }
         }
     }
 }

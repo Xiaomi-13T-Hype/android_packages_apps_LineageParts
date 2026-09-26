@@ -63,6 +63,8 @@
     <string name="charging_control_target_time_title">Целевое время полной зарядки</string>
     <string name="charging_control_target_time_summary">Батарея будет полностью заряжена к %s</string>
     <string name="charging_control_limit_title">Лимит</string>
+    <string name="charging_control_limit_summary">Текущий лимит: %d%%</string>
+    <string name="charging_control_limit_unlimited">Всегда до 100% (Без ограничений)</string>
     <string name="battery_light_title">Индикация батареи</string>
     <string name="battery_light_enable_title">Включить индикатор батареи</string>
     <string name="battery_low_pulse_title">Мигать при низком уровне заряда</string>
@@ -534,4 +536,18 @@
     <string name="sms_security_check_limit_summary">Запрашивать подтверждение при отправке более %s сообщений в минуту</string>
     <string name="sms_security_check_limit_summary_none">Приложениям запрещено отправлять сообщения без подтверждения</string>
     <string name="sms_security_check_limit_always_confirm">Подтверждать всегда</string>
+
+    <!-- Missing translations -->
+    <string name="live_display_color_profile_preview">Предпросмотр цветов</string>
+    <string name="network_traffic_hide_arrows">Скрыть стрелки</string>
+    <string name="network_traffic_hide_arrows_summary">Скрывать стрелки направления передачи данных</string>
+    <string name="ringtone_summary">""</string>
+    <string name="status_bar_battery_style_dotted_circle">Точечный круг</string>
+    <string name="status_bar_battery_style_icon_landscape">Горизонтальный значок</string>
+    <string name="status_bar_brightness_slider_position_title">Расположение ползунка яркости</string>
+    <string name="status_bar_brightness_slider_position_top">Сверху</string>
+    <string name="status_bar_brightness_slider_position_bottom">Снизу</string>
+    <string name="volume_panel_position_title">Положение панели громкости</string>
+    <string name="volume_panel_position_left">Слева</string>
+    <string name="volume_panel_position_right">Справа</string>
 </resources>
